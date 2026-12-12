@@ -1,0 +1,32 @@
+# Newest first. `end: ""` shows as "now". `earlier: true` roles show on About only.
+- org: Meesho
+  role: Software Development Engineer, Voice AI & LLM Platform
+  location: Bangalore
+  start: 2025-05
+  end: ""
+- org: Incture
+  role: Associate Software Engineer Trainee
+  start: 2024-01
+  end: "2025" # TODO(user): confirm the end month
+  earlier: true
+- org: Drift Lab Innovations
+  role: Machine Learning Intern
+  location: Bangalore
+  start: 2023-07
+  end: 2023-11
+  note: Built a sales agent with LangChain and Llama 2, and automated TTS model training with Docker on cloud GPUs.
+- org: Velocity, IIIT Dharwad
+  role: DevOps Lead
+  start: 2022-06
+  end: 2023-06
+  earlier: true
+- org: Indian Knowledge Systems
+  role: ML Research Intern
+  start: 2022-10
+  end: 2022-12
+  earlier: true
+- org: IIIT Dharwad, with Dr. B. Bahadur
+  role: ML Research Intern
+  start: 2021-01
+  end: 2021-12
+  earlier: true

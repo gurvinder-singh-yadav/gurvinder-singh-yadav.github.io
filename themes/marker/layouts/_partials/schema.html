@@ -1,0 +1,37 @@
+{{- /* JSON-LD structured data: lets search engines show the author, dates and site name */ -}}
+{{- $p := hugo.Data.profile }}
+{{- $person := dict
+  "@type" "Person"
+  "name" $p.name
+  "url" site.Home.Permalink
+  "jobTitle" site.Params.jobTitle
+  "worksFor" (dict "@type" "Organization" "name" site.Params.worksFor)
+  "sameAs" (apply $p.links "index" "." "url")
+}}
+{{- if .IsHome }}
+  {{- $data := dict
+    "@context" "https://schema.org"
+    "@graph" (slice
+      (merge $person (dict "@id" (printf "%s#person" site.Home.Permalink)))
+      (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "author" (dict "@id" (printf "%s#person" site.Home.Permalink)))
+    )
+  }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "blog") }}
+  {{- $post := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" (.Params.seoTitle | default .Title)
+    "description" (.Description | default .Summary | plainify)
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "wordCount" .WordCount
+    "author" $person
+    "publisher" $person
+  }}
+  {{- with .Params.images }}{{ $post = merge $post (dict "image" (index . 0 | absURL)) }}{{ end }}
+  {{- with .Keywords }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end }}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end }}

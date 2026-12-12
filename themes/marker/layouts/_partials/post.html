@@ -1,0 +1,5 @@
+<li class="item">
+  <h3 class="item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- with .Description | default .Summary }}<p>{{ . | plainify | truncate 220 }}</p>{{ end }}
+  <span class="meta">{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read</span>
+</li>

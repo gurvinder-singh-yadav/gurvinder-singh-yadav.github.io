@@ -1,0 +1,52 @@
+baseURL = "https://gurvinder-singh-yadav.github.io/"
+locale = "en-GB"
+title = "Gurvinder Singh Yadav"
+theme = "marker"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+# Last-modified dates come from git, so search engines see real update times.
+enableGitInfo = true
+
+[frontmatter]
+  lastmod = [":git", "lastmod", ":fileModTime", ":default"]
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.5
+
+[module.hugoVersion]
+  min = "0.146.0"
+
+[params]
+  description = "Gurvinder Singh Yadav builds backend systems for production voice and chat AI agents."
+  author = "Gurvinder Singh Yadav"
+  jobTitle = "Software Development Engineer"
+  worksFor = "Meesho"
+  # Default share image (1200×630) for pages without their own `images`. Empty = no image.
+  images = []
+  # Paste the content value from Google Search Console's HTML-tag verification here.
+  googleSiteVerification = ""
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 10
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = false

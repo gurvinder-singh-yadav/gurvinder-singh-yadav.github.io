@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{- $posts := partial "posts.html" . }}
+{{- $projects := where site.RegularPages "Section" "projects" }}
+{{- $featured := (where $projects "Params.featured" true).ByWeight }}
+
+<section aria-label="Introduction">
+  {{- $name := printf `<a class="mk" href="%s">%s</a>` ("about/" | relURL) $p.name }}
+  <p class="lede">{{ replace $p.lede "{name}" $name | safeHTML }}</p>
+  <p class="more">
+    {{- if $posts }}I <a class="mk" href="{{ "blog/" | relURL }}">write</a> about what I learn, and in my own time{{ else }}In my own time{{ end }}
+    I build GPU kernels and developer tools. See the <a class="mk" href="{{ "projects/" | relURL }}">projects</a>, or read <a class="mk" href="{{ "about/" | relURL }}">more about me</a>.
+  </p>
+</section>
+
+<section aria-labelledby="h-work">
+  <div class="section-head"><h2 id="h-work">Selected work</h2><a href="{{ "about/" | relURL }}">More →</a></div>
+  <ul class="list highlights">
+    {{- range hugo.Data.highlights }}
+    <li>{{ . }}</li>
+    {{- end }}
+  </ul>
+</section>
+
+<section aria-labelledby="h-projects">
+  <div class="section-head"><h2 id="h-projects">Projects</h2><a href="{{ "projects/" | relURL }}">All {{ len $projects }} →</a></div>
+  <ul class="list">
+    {{- range $featured }}{{ partial "project.html" . }}{{ end }}
+  </ul>
+</section>
+
+{{- with $posts }}
+<section aria-labelledby="h-blog">
+  <div class="section-head"><h2 id="h-blog">Latest posts</h2><a href="{{ "blog/" | relURL }}">All {{ len . }} →</a></div>
+  <ul class="list">
+    {{- range first 5 . }}{{ partial "post.html" . }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+
+<div class="cols">
+  <section aria-labelledby="h-jobs">
+    <div class="section-head"><h2 id="h-jobs">Work</h2></div>
+    <ul class="list work">
+      {{- range where hugo.Data.work "earlier" "!=" true }}
+      <li><span>{{ .org }} <span class="role">· {{ .role }}</span></span><span class="when">{{ partial "daterange.html" (dict "start" .start "end" .end "short" true) }}</span></li>
+      {{- end }}
+    </ul>
+  </section>
+  <section aria-labelledby="h-links">
+    <div class="section-head"><h2 id="h-links">Elsewhere</h2></div>
+    {{ partial "contact.html" . }}
+  </section>
+</div>
+{{ end }}

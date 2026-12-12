@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $a := hugo.Data.about }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<section class="prose" aria-label="Bio">{{ .Content }}</section>
+
+<section aria-labelledby="h-meesho">
+  <div class="section-head"><h2 id="h-meesho">At Meesho</h2></div>
+  <ul class="bullets">
+    {{- range $a.meesho }}<li>{{ . }}</li>{{ end }}
+  </ul>
+</section>
+
+<section aria-labelledby="h-exp">
+  <div class="section-head"><h2 id="h-exp">Experience</h2></div>
+  {{- range hugo.Data.work }}
+  <div class="job">
+    <div class="job-head"><b>{{ .org }}</b><span class="when meta">{{ partial "daterange.html" (dict "start" .start "end" .end) }}</span></div>
+    <span class="role">{{ .role }}{{ with .location }} · {{ . }}{{ end }}</span>
+    {{- with .note }}<p class="note">{{ . }}</p>{{ end }}
+  </div>
+  {{- end }}
+</section>
+
+<section aria-labelledby="h-stack">
+  <div class="section-head"><h2 id="h-stack">Stack</h2></div>
+  <dl class="stack">
+    {{- range $a.stack }}<dt>{{ .group }}</dt><dd>{{ .items }}</dd>{{ end }}
+  </dl>
+</section>
+
+<section aria-labelledby="h-ach">
+  <div class="section-head"><h2 id="h-ach">Achievements</h2></div>
+  <ul class="bullets">
+    {{- range $a.achievements }}<li>{{ if .url }}<a href="{{ .url }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</li>{{ end }}
+  </ul>
+</section>
+
+<section aria-labelledby="h-edu">
+  <div class="section-head"><h2 id="h-edu">Education</h2></div>
+  {{- with $a.education }}
+  <div class="job">
+    <div class="job-head"><b>{{ .school }}</b><span class="when meta">{{ partial "daterange.html" (dict "start" .start "end" .end) }}</span></div>
+    <span class="role">{{ .degree }} · {{ .grade }}</span>
+  </div>
+  {{- end }}
+</section>
+
+<section aria-labelledby="h-contact">
+  <div class="section-head"><h2 id="h-contact">Contact</h2></div>
+  {{ partial "contact.html" . }}
+</section>
+{{ end }}

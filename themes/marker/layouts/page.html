@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article>
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "blog" }}
+    <span class="meta">{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read</span>
+    {{- end }}
+  </header>
+  <div class="post-body prose">{{ .Content }}</div>
+</article>
+{{ end }}

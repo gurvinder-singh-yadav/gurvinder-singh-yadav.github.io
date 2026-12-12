@@ -1,0 +1,6 @@
+{{- /* dict "start" "2025-05" "end" "" "short" true  →  "2025 – now" ; short false → "May 2025 – now" */ -}}
+{{- $fmt := cond (.short | default false) "2006" "Jan 2006" -}}
+{{- $s := partial "datefmt.html" (dict "v" .start "fmt" $fmt) -}}
+{{- $e := "now" -}}
+{{- with .end }}{{ $e = partial "datefmt.html" (dict "v" . "fmt" $fmt) }}{{ end -}}
+{{- if eq $s $e }}{{ $s }}{{ else }}{{ $s }} – {{ $e }}{{ end -}}

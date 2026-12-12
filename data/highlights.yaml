@@ -1,0 +1,7 @@
+# Home page "Selected work". One sentence each, so the hover marker marks one highlight.
+# Source: résumé. No company metrics (user decision). Never mention prompt-aware routing or VAD.
+- I designed cross-model LLM failover on a shared circuit breaker, so a provider outage moves traffic away without dropping calls.
+- I designed a fail-open TTS audio cache with a Python miner and a Go service, so cached audio starts faster and costs less than live synthesis.
+- I moved chat from a legacy service to a config-driven experiment engine, so changes ship in minutes instead of days.
+- I integrated an LLM gateway with streaming, provider fallbacks and percentage rollouts, and onboarded LoRA fine-tuned models served on vLLM.
+- I built a rate-limited Kafka ingestion pipeline and a per-tenant fail-open cache for client APIs, which stopped one client's failure escalations.

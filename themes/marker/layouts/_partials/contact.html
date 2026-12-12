@@ -1,0 +1,10 @@
+{{- $p := hugo.Data.profile }}
+<ul class="list links">
+  {{- range $p.links }}
+  <li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>
+  {{- end }}
+  <li>
+    <button type="button" class="linkish email-reveal" data-u="{{ $p.email.user_reversed }}" data-d="{{ $p.email.domain_reversed }}" hidden>Show email</button>
+    <noscript>Email: turn on JavaScript to see it, or write to me on LinkedIn.</noscript>
+  </li>
+</ul>

@@ -1,0 +1,36 @@
+# About page data. Source: résumé (no company metrics), plus earlier roles from the old site.
+meesho:
+  - Lead contributor to the Python LLM service behind every voice and chat agent, with golden parity and fail-closed tests.
+  - Cross-model LLM failover on a shared circuit breaker with Redis-backed state.
+  - An LLM gateway with streaming, provider fallbacks and percentage rollouts, plus LoRA fine-tuned models served on vLLM.
+  - OpenAI Responses API support in the FastAPI agent orchestrator, with model settings chosen by replaying production calls.
+  - A fail-open TTS audio cache built from a Python miner, a Go service and a Redis-compatible store.
+  - Socket-level client disconnect detection to stop wasted LLM calls, and bounded metric labels so no user IDs reach metrics.
+  - Prompt-template validation that rejects broken prompts before they reach production.
+  - A config-driven experiment engine for chat, replacing a legacy service.
+  - A full-stack revamp of the app's issue resolution page (React frontend, Node BFF), with A/B routing to in-house chat and a callback flow.
+  - A Kafka-backed delayed-queue pipeline in Java and Spring that schedules CSAT surveys after each voicebot or live-agent call.
+  - Order-state signals in the support routing rule engine (chat, callback or voicebot), with timeouts, retries and tests.
+  - A rate-limited Kafka ingestion pipeline and a per-tenant fail-open cache for client APIs.
+
+stack:
+  - group: Languages
+    items: Python (FastAPI, asyncio, pytest), Go, Java (Spring), TypeScript (React, Node), SQL
+  - group: Backend and infra
+    items: REST and WebSocket APIs, Redis, Kafka, MongoDB, Kubernetes, Docker, GCP, Prometheus
+  - group: AI
+    items: LLM gateways and failover, vLLM, LoRA, prompt caching, ASR, TTS, replay evaluation
+
+achievements:
+  - text: 2× AHM Award, Meesho
+  - text: MeeDelight Award, Meesho (2026)
+  - text: 3rd place, Meesho HackMee 3.0
+  - text: Springer publication
+    url: "" # TODO(user): add the link
+
+education:
+  school: Indian Institute of Information Technology (IIIT) Dharwad
+  degree: B.Tech, Data Science and AI
+  start: 2020-12
+  end: 2024-05
+  grade: "CGPA 8.21"

@@ -1,0 +1,11 @@
+{{- $posts := partial "posts.html" . }}
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© {{ now.Year }} {{ hugo.Data.profile.name }}</span>
+    <nav aria-label="Footer">
+      {{- if $posts }}<a href="{{ "blog/index.xml" | relURL }}">RSS</a>{{ end }}
+      <span>Built with <a href="https://gohugo.io/">Hugo</a></span>
+      <button type="button" id="theme-toggle" class="linkish" hidden>Dark mode</button>
+    </nav>
+  </div>
+</footer>

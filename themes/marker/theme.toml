@@ -1,0 +1,4 @@
+name = "marker"
+license = "MIT"
+description = "A minimal, text-first personal site with a highlighter marker."
+min_version = "0.146.0"

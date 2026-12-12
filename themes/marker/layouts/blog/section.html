@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $posts := partial "posts.html" . }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p>{{ . }}</p>{{ end }}
+</header>
+{{- if $posts }}
+<div>
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="year-group" aria-label="{{ .Key }}">
+    <h3>{{ .Key }}</h3>
+    <ul class="list">{{ range .Pages }}{{ partial "post.html" . }}{{ end }}</ul>
+  </section>
+  {{- end }}
+</div>
+{{- else }}
+<p class="empty">No posts yet. See the <a class="mk" href="{{ "projects/" | relURL }}">projects</a> in the meantime.</p>
+{{- end }}
+{{ end }}

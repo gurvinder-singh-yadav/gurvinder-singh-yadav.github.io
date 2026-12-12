@@ -1,0 +1,5 @@
+{{- /* "2025-05" → formatted with .fmt ; a bare year "2025" stays as it is */ -}}
+{{- $v := string .v -}}
+{{- $out := $v -}}
+{{- if ne (len $v) 4 }}{{ $out = (time.AsTime (printf "%s-01" $v)) | time.Format .fmt }}{{ end -}}
+{{- return $out -}}

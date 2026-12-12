@@ -1,0 +1,8 @@
+{{- /* one project row; links to its own page when it has one, else to the repo */ -}}
+{{- $href := .Params.repo }}
+{{- with .RelPermalink }}{{ $href = . }}{{ end }}
+<li class="item">
+  <h3 class="item-title"><a href="{{ $href }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary | plainify }}</p>
+  <span class="meta">{{ delimit .Params.stack ", " }} · {{ .Params.year }}</span>
+</li>

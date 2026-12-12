@@ -1,0 +1,23 @@
+# Personal details used across the site. Templates hold no personal text.
+name: Gurvinder Singh Yadav
+short: Gurvinder
+location: Bangalore, India
+
+# Home page intro. The lede is one or two sentences; `{name}` is replaced by the marked name.
+lede: >-
+  Hi, I'm {name}. I'm a backend engineer at Meesho, building the platform
+  behind its voice and chat AI agents: LLM failover, caching, event-driven
+  pipelines and evaluation.
+
+links:
+  - label: GitHub
+    url: https://github.com/gurvinder-singh-yadav
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/gurvinder-singh-yadav
+
+# The email is never written as one readable string, here or in the HTML.
+# Both parts are stored reversed and joined in the browser only when a visitor
+# clicks "Show email".
+email:
+  user_reversed: vadayhgnisrednivrug
+  domain_reversed: moc.liamg
